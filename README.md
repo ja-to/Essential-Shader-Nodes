@@ -1,5 +1,7 @@
 # Essential Shader Nodes
 This repository contains a Python script using the Blender API to create node groups that are useful for working with game assets.
+<img width="692" height="467" alt="image" src="https://github.com/user-attachments/assets/a22dfe96-f77c-424d-9352-c9a77b50241e" />
+
 
 - # Create Normal Z
 Creates the Z-component (blue-channel) of a normal map based on the X and Y components.
