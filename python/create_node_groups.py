@@ -36,6 +36,7 @@ def create_signed_normal_z_group(recreate=False):
 
     node_group.default_group_node_width = 160
     node_group.color_tag = "VECTOR"
+    node_group.description = "Creates the Z-component (blue-channel) of a signed normal map based on the X and Y components."
 
 
     in_vector = node_group.interface.new_socket("Signed Normal", in_out='INPUT', socket_type='NodeSocketVector')
@@ -108,6 +109,8 @@ def create_normal_map_signed_group(recreate=False):
 
     node_group.default_group_node_width = 160
     node_group.color_tag = "VECTOR"
+    node_group.description = """Similar in function to the built-in 'Normal Map' node allowing negative strength values.
+    Avoids converting from signed -> unsigned -> signed."""
 
 
     in_menu = node_group.interface.new_socket("Menu", in_out='INPUT', socket_type='NodeSocketMenu')
@@ -245,6 +248,7 @@ def create_signed_normal_to_color_group(recreate=False):
 
     node_group.default_group_node_width = 160
     node_group.color_tag = "CONVERTER"
+    node_group.description = "Converts a signed vector normal map to the color range of (0 to 1)"
 
 
     in_normal = node_group.interface.new_socket("Signed Normal", in_out='INPUT', socket_type='NodeSocketVector')
@@ -287,6 +291,7 @@ def create_color_to_signed_normal_group(recreate=False):
 
     node_group.default_group_node_width = 160
     node_group.color_tag = "CONVERTER"
+    node_group.description = "Converts a normal map from color to a signed vector in the range of (-1 to +1)"
 
 
     in_color = node_group.interface.new_socket("Color", in_out='INPUT', socket_type='NodeSocketColor')
@@ -328,6 +333,8 @@ def create_combine_normal_group(recreate=False):
 
     node_group.default_group_node_width = 160
     node_group.color_tag = "CONVERTER"
+    node_group.description = """Combines a signed normal texture with an additional normal map.
+    Exposes positive or negative strength values and an influence value which accepts a texture mask input."""
 
 
     in_a = node_group.interface.new_socket("A (Signed Normal)", in_out='INPUT', socket_type='NodeSocketVector')
@@ -400,6 +407,7 @@ def create_normal_z_group(recreate=False):
 
     node_group.default_group_node_width = 160
     node_group.color_tag = "COLOR"
+    node_group.description = "Creates the Z-component (blue-channel) of a normal map based on the X and Y components."
 
 
     in_color = node_group.interface.new_socket("Color", in_out='INPUT', socket_type='NodeSocketColor')
@@ -449,6 +457,7 @@ def create_uv_mapping_group(recreate=False):
 
     node_group.default_group_node_width = 160
     node_group.color_tag = "VECTOR"
+    node_group.description = "Compacts a UV texture-coordinate node setup allowing scale, translation, and rotation."
 
 
     in_scale = node_group.interface.new_socket("Scale", in_out='INPUT', socket_type='NodeSocketVector')
