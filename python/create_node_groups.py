@@ -502,14 +502,21 @@ def create_uv_mapping_group(recreate=False):
     in_scale = next((item for item in interface.items_tree if item.name == "Scale" and item.in_out == 'INPUT'), None)
     if not in_scale:
         in_scale = node_group.interface.new_socket("Scale", in_out='INPUT', socket_type='NodeSocketVector')
-    in_scale.default_value = (1.0, 1.0)
-    in_scale.dimensions = 2
+        in_scale.default_value = (1.0, 1.0, 1.0)
+        in_scale.dimensions = 2
+    else:
+        in_scale.default_value = (1.0, 1.0)
+        in_scale.dimensions = 2
 
     in_location = next((item for item in interface.items_tree if item.name == "Location" and item.in_out == 'INPUT'), None)
     if not in_location:
         in_location = node_group.interface.new_socket("Location", in_out='INPUT', socket_type='NodeSocketVector')
-    in_location.default_value = (0.0, 0.0)
-    in_location.dimensions = 2
+        in_location.default_value = (0, 0, 0)
+        in_location.dimensions = 2
+    else:
+        in_location.default_value = (0.0, 0.0)
+        in_location.dimensions = 2
+
 
     in_rotation = next((item for item in interface.items_tree if item.name == "Rotation" and item.in_out == 'INPUT'), None)
     if not in_rotation:
