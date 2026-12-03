@@ -11,10 +11,8 @@ def _create_node_group(group_name, recreate=False):
     if node_group and not recreate:
         return node_group
 
-    if node_group:
+    if node_group and recreate:
         node_group.nodes.clear()
-        for item in list(node_group.interface.items_tree):
-            node_group.interface.remove(item)
     else:
         node_group = bpy.data.node_groups.new(group_name, 'ShaderNodeTree')
 
@@ -26,9 +24,9 @@ def _create_node_group(group_name, recreate=False):
 def create_signed_normal_z_group(recreate=False):
     group_name = "Create Signed Normal Z"
 
-    node_group = _create_node_group(group_name)
+    node_group = _create_node_group(group_name, recreate)
 
-    if not recreate and len(node_group.nodes) > 0:
+    if not recreate:
         return node_group
 
     nodes = node_group.nodes
@@ -38,12 +36,17 @@ def create_signed_normal_z_group(recreate=False):
     node_group.color_tag = "VECTOR"
     node_group.description = "Creates the Z-component (blue-channel) of a signed normal map based on the X and Y components."
 
+    interface = node_group.interface
 
-    in_vector = node_group.interface.new_socket("Signed Normal", in_out='INPUT', socket_type='NodeSocketVector')
+    in_vector = next((item for item in interface.items_tree if item.name == "Signed Normal" and item.in_out == 'INPUT'), None)
+    if not in_vector:
+        in_vector = node_group.interface.new_socket("Signed Normal", in_out='INPUT', socket_type='NodeSocketVector')
     in_vector.default_value = (0.0, 0.0, 1.0)
     in_vector.hide_value = True
 
-    out_normal = node_group.interface.new_socket("Signed Normal", in_out='OUTPUT', socket_type='NodeSocketVector')
+    out_normal = next((item for item in interface.items_tree if item.name == "Signed Normal" and item.in_out == 'OUTPUT'), None)
+    if not out_normal:
+        out_normal = node_group.interface.new_socket("Signed Normal", in_out='OUTPUT', socket_type='NodeSocketVector')
 
 
     group_input = nodes.new('NodeGroupInput')
@@ -99,9 +102,9 @@ def create_signed_normal_z_group(recreate=False):
 def create_normal_map_signed_group(recreate=False):
     group_name = "Normal Map Signed"
 
-    node_group = _create_node_group(group_name)
+    node_group = _create_node_group(group_name, recreate)
 
-    if not recreate and len(node_group.nodes) > 0:
+    if not recreate:
         return node_group
 
     nodes = node_group.nodes
@@ -112,18 +115,27 @@ def create_normal_map_signed_group(recreate=False):
     node_group.description = """Similar in function to the built-in 'Normal Map' node allowing negative strength values.
     Avoids converting from signed -> unsigned -> signed."""
 
+    interface = node_group.interface
 
-    in_menu = node_group.interface.new_socket("Menu", in_out='INPUT', socket_type='NodeSocketMenu')
+    in_menu = next((item for item in interface.items_tree if item.name == "Menu" and item.in_out == 'INPUT'), None)
+    if not in_menu:
+        in_menu = node_group.interface.new_socket("Menu", in_out='INPUT', socket_type='NodeSocketMenu')
     node_group.interface.items_tree[0].optional_label = True
 
-    in_vector = node_group.interface.new_socket("Signed Normal", in_out='INPUT', socket_type='NodeSocketVector')
+    in_vector = next((item for item in interface.items_tree if item.name == "Signed Normal" and item.in_out == 'INPUT'), None)
+    if not in_vector:
+        in_vector = node_group.interface.new_socket("Signed Normal", in_out='INPUT', socket_type='NodeSocketVector')
     in_vector.default_value = (0.0, 0.0, 1.0)
     in_vector.hide_value = True
 
-    in_strength = node_group.interface.new_socket("Strength", in_out='INPUT', socket_type='NodeSocketFloat')
+    in_strength = next((item for item in interface.items_tree if item.name == "Strength" and item.in_out == 'INPUT'), None)
+    if not in_strength:
+        in_strength = node_group.interface.new_socket("Strength", in_out='INPUT', socket_type='NodeSocketFloat')
     in_strength.default_value = 1.0
 
-    out_normal = node_group.interface.new_socket("Normal", in_out='OUTPUT', socket_type='NodeSocketVector')
+    out_normal = next((item for item in interface.items_tree if item.name == "Normal" and item.in_out == 'OUTPUT'), None)
+    if not out_normal:
+        out_normal = node_group.interface.new_socket("Normal", in_out='OUTPUT', socket_type='NodeSocketVector')
 
 
     group_input = nodes.new('NodeGroupInput')
@@ -238,9 +250,9 @@ def create_normal_map_signed_group(recreate=False):
 def create_signed_normal_to_color_group(recreate=False):
     group_name = "Signed Normal to Color"
 
-    node_group = _create_node_group(group_name)
+    node_group = _create_node_group(group_name, recreate)
 
-    if not recreate and len(node_group.nodes) > 0:
+    if not recreate:
         return node_group
 
     nodes = node_group.nodes
@@ -250,12 +262,17 @@ def create_signed_normal_to_color_group(recreate=False):
     node_group.color_tag = "CONVERTER"
     node_group.description = "Converts a signed vector normal map to the color range of (0 to 1)"
 
+    interface = node_group.interface
 
-    in_normal = node_group.interface.new_socket("Signed Normal", in_out='INPUT', socket_type='NodeSocketVector')
+    in_normal = next((item for item in interface.items_tree if item.name == "Signed Normal" and item.in_out == 'INPUT'), None)
+    if not in_normal:
+        in_normal = node_group.interface.new_socket("Signed Normal", in_out='INPUT', socket_type='NodeSocketVector')
     in_normal.default_value = (0, 0, 1.0)
     in_normal.hide_value = True
 
-    out_color = node_group.interface.new_socket("Color", in_out='OUTPUT', socket_type='NodeSocketColor')
+    out_color = next((item for item in interface.items_tree if item.name == "Color" and item.in_out == 'OUTPUT'), None)
+    if not out_color:
+        out_color = node_group.interface.new_socket("Color", in_out='OUTPUT', socket_type='NodeSocketColor')
     out_color.default_value = (0.5, 0.5, 1.0, 1.0)
 
 
@@ -281,9 +298,9 @@ def create_signed_normal_to_color_group(recreate=False):
 def create_color_to_signed_normal_group(recreate=False):
     group_name = "Color to Signed Normal"
 
-    node_group = _create_node_group(group_name)
+    node_group = _create_node_group(group_name, recreate)
 
-    if not recreate and len(node_group.nodes) > 0:
+    if not recreate:
         return node_group
 
     nodes = node_group.nodes
@@ -293,12 +310,17 @@ def create_color_to_signed_normal_group(recreate=False):
     node_group.color_tag = "CONVERTER"
     node_group.description = "Converts a normal map from color to a signed vector in the range of (-1 to +1)"
 
+    interface = node_group.interface
 
-    in_color = node_group.interface.new_socket("Color", in_out='INPUT', socket_type='NodeSocketColor')
+    in_color = next((item for item in interface.items_tree if item.name == "Color" and item.in_out == 'INPUT'), None)
+    if not in_color:
+        in_color = node_group.interface.new_socket("Color", in_out='INPUT', socket_type='NodeSocketColor')
     in_color.default_value = (0.5, 0.5, 1.0, 1.0)
     in_color.hide_value = True
 
-    out_normal = node_group.interface.new_socket("Signed Normal", in_out='OUTPUT', socket_type='NodeSocketVector')
+    out_normal = next((item for item in interface.items_tree if item.name == "Signed Normal" and item.in_out == 'OUTPUT'), None)
+    if not out_normal:
+        out_normal = node_group.interface.new_socket("Signed Normal", in_out='OUTPUT', socket_type='NodeSocketVector')
 
 
     group_input = nodes.new('NodeGroupInput')
@@ -323,9 +345,9 @@ def create_color_to_signed_normal_group(recreate=False):
 def create_combine_normal_group(recreate=False):
     group_name = "Combine Normal"
 
-    node_group = _create_node_group(group_name)
+    node_group = _create_node_group(group_name, recreate)
 
-    if not recreate and len(node_group.nodes) > 0:
+    if not recreate:
         return node_group
 
     nodes = node_group.nodes
@@ -336,22 +358,33 @@ def create_combine_normal_group(recreate=False):
     node_group.description = """Combines a signed normal texture with an additional normal map.
     Exposes positive or negative strength values and an influence value which accepts a texture mask input."""
 
+    interface = node_group.interface
 
-    in_a = node_group.interface.new_socket("A (Signed Normal)", in_out='INPUT', socket_type='NodeSocketVector')
+    in_a = next((item for item in interface.items_tree if item.name == "A (Signed Normal)" and item.in_out == 'INPUT'), None)
+    if not in_a:
+        in_a = node_group.interface.new_socket("A (Signed Normal)", in_out='INPUT', socket_type='NodeSocketVector')
     in_a.default_value = (0.0, 0.0, 1.0)
     in_a.hide_value = True
 
-    in_b_color = node_group.interface.new_socket("B (Color)", in_out='INPUT', socket_type='NodeSocketColor')
+    in_b_color = next((item for item in interface.items_tree if item.name == "B (Color)" and item.in_out == 'INPUT'), None)
+    if not in_b_color:
+        in_b_color = node_group.interface.new_socket("B (Color)", in_out='INPUT', socket_type='NodeSocketColor')
     in_b_color.default_value = (0.5, 0.5, 1.0, 1.0)
     in_b_color.hide_value = True
 
-    in_b_strength = node_group.interface.new_socket("B Strength", in_out='INPUT', socket_type='NodeSocketFloat')
+    in_b_strength = next((item for item in interface.items_tree if item.name == "B Strength" and item.in_out == 'INPUT'), None)
+    if not in_b_strength:
+        in_b_strength = node_group.interface.new_socket("B Strength", in_out='INPUT', socket_type='NodeSocketFloat')
     in_b_strength.default_value = 1.0
 
-    in_b_influence = node_group.interface.new_socket("B Influence", in_out='INPUT', socket_type='NodeSocketFloat')
+    in_b_influence = next((item for item in interface.items_tree if item.name == "B Influence" and item.in_out == 'INPUT'), None)
+    if not in_b_influence:
+        in_b_influence = node_group.interface.new_socket("B Influence", in_out='INPUT', socket_type='NodeSocketFloat')
     in_b_influence.default_value = 1.0
 
-    out_normal = node_group.interface.new_socket("Signed Normal", in_out='OUTPUT', socket_type='NodeSocketVector')
+    out_normal = next((item for item in interface.items_tree if item.name == "Signed Normal" and item.in_out == 'OUTPUT'), None)
+    if not out_normal:
+        out_normal = node_group.interface.new_socket("Signed Normal", in_out='OUTPUT', socket_type='NodeSocketVector')
 
 
     group_input = nodes.new('NodeGroupInput')
@@ -397,9 +430,9 @@ def create_combine_normal_group(recreate=False):
 def create_normal_z_group(recreate=False):
     group_name = "Create Normal Z"
 
-    node_group = _create_node_group(group_name)
+    node_group = _create_node_group(group_name, recreate)
 
-    if not recreate and len(node_group.nodes) > 0:
+    if not recreate:
         return node_group
 
     nodes = node_group.nodes
@@ -409,12 +442,17 @@ def create_normal_z_group(recreate=False):
     node_group.color_tag = "COLOR"
     node_group.description = "Creates the Z-component (blue-channel) of a normal map based on the X and Y components."
 
+    interface = node_group.interface
 
-    in_color = node_group.interface.new_socket("Color", in_out='INPUT', socket_type='NodeSocketColor')
+    in_color = next((item for item in interface.items_tree if item.name == "Color" and item.in_out == 'INPUT'), None)
+    if not in_color:
+        in_color = node_group.interface.new_socket("Color", in_out='INPUT', socket_type='NodeSocketColor')
     in_color.default_value = (0.5, 0.5, 1.0, 1.0)
     in_color.hide_value = True
 
-    out_color = node_group.interface.new_socket("Color", in_out='OUTPUT', socket_type='NodeSocketColor')
+    out_color = next((item for item in interface.items_tree if item.name == "Color" and item.in_out == 'OUTPUT'), None)
+    if not out_color:
+        out_color = node_group.interface.new_socket("Color", in_out='OUTPUT', socket_type='NodeSocketColor')
 
 
     group_input = nodes.new('NodeGroupInput')
@@ -447,9 +485,9 @@ def create_normal_z_group(recreate=False):
 def create_uv_mapping_group(recreate=False):
     group_name = "UV Mapping"
 
-    node_group = _create_node_group(group_name)
+    node_group = _create_node_group(group_name, recreate)
 
-    if not recreate and len(node_group.nodes) > 0:
+    if not recreate:
         return node_group
 
     nodes = node_group.nodes
@@ -459,19 +497,28 @@ def create_uv_mapping_group(recreate=False):
     node_group.color_tag = "VECTOR"
     node_group.description = "Compacts a UV texture-coordinate node setup allowing scale, translation, and rotation."
 
+    interface = node_group.interface
 
-    in_scale = node_group.interface.new_socket("Scale", in_out='INPUT', socket_type='NodeSocketVector')
-    in_scale.default_value = (1.0, 1.0, 1.0)
+    in_scale = next((item for item in interface.items_tree if item.name == "Scale" and item.in_out == 'INPUT'), None)
+    if not in_scale:
+        in_scale = node_group.interface.new_socket("Scale", in_out='INPUT', socket_type='NodeSocketVector')
+    in_scale.default_value = (1.0, 1.0)
     in_scale.dimensions = 2
 
-    in_location = node_group.interface.new_socket("Location", in_out='INPUT', socket_type='NodeSocketVector')
-    in_location.default_value = (0.0, 0.0, 0.0)
+    in_location = next((item for item in interface.items_tree if item.name == "Location" and item.in_out == 'INPUT'), None)
+    if not in_location:
+        in_location = node_group.interface.new_socket("Location", in_out='INPUT', socket_type='NodeSocketVector')
+    in_location.default_value = (0.0, 0.0)
     in_location.dimensions = 2
 
-    in_rotation = node_group.interface.new_socket("Rotation", in_out='INPUT', socket_type='NodeSocketFloat')
+    in_rotation = next((item for item in interface.items_tree if item.name == "Rotation" and item.in_out == 'INPUT'), None)
+    if not in_rotation:
+        in_rotation = node_group.interface.new_socket("Rotation", in_out='INPUT', socket_type='NodeSocketFloat')
     in_rotation.default_value = 0.0
 
-    out_vector = node_group.interface.new_socket("Vector", in_out='OUTPUT', socket_type='NodeSocketVector')
+    out_vector = next((item for item in interface.items_tree if item.name == "Vector" and item.in_out == 'OUTPUT'), None)
+    if not out_vector:
+        out_vector = node_group.interface.new_socket("Vector", in_out='OUTPUT', socket_type='NodeSocketVector')
 
 
     group_input = nodes.new('NodeGroupInput')
@@ -503,10 +550,78 @@ def create_uv_mapping_group(recreate=False):
 
     return node_group
 
-create_signed_normal_z_group()
-create_normal_map_signed_group()
-create_signed_normal_to_color_group()
-create_color_to_signed_normal_group()
-create_combine_normal_group()
-create_normal_z_group()
-create_uv_mapping_group()
+
+def create_id_mask_group(recreate=False):
+    group_name = "ID Mask"
+
+    node_group = _create_node_group(group_name, recreate)
+
+    if not recreate:
+        return node_group
+
+    nodes = node_group.nodes
+    links = node_group.links
+
+    tol = 0.03
+
+    node_group.default_group_node_width = 140
+    node_group.color_tag = "CONVERTER"
+    node_group.description = """Create an ID mask by comparing a color input to a target color.
+    Matched colors within a small tolerance create a white output which can be used as a mask"""
+
+    interface = node_group.interface
+
+    in_color = next((item for item in interface.items_tree if item.name == "Color" and item.in_out == 'INPUT'), None)
+    if not in_color:
+        in_color = node_group.interface.new_socket("Color", in_out='INPUT', socket_type='NodeSocketColor')
+    in_color.default_value = (1.0, 1.0, 1.0, 1.0)
+    in_color.hide_value = True
+
+    in_target = next((item for item in interface.items_tree if item.name == "Target" and item.in_out == 'INPUT'), None)
+    if not in_target:
+        in_target = node_group.interface.new_socket("Target", in_out='INPUT', socket_type='NodeSocketColor')
+    in_target.default_value = (1.0, 1.0, 1.0, 1.0)
+
+    out_color = next((item for item in interface.items_tree if item.name == "ID Mask" and item.in_out == 'OUTPUT'), None)
+    if not out_color:
+        out_color = node_group.interface.new_socket("ID Mask", in_out='OUTPUT', socket_type='NodeSocketFloat')
+    out_color.default_value = 1.0
+
+
+    group_input = nodes.new('NodeGroupInput')
+    group_input.location = (-400, 0)
+    
+    group_output = nodes.new('NodeGroupOutput')
+    group_output.location = (400, 0)
+
+    distance = nodes.new('ShaderNodeVectorMath')
+    distance.operation = 'DISTANCE'
+    distance.location = (-150, 0)
+
+    map_range = nodes.new('ShaderNodeMapRange')
+    map_range.location = (150, 0)
+    map_range.inputs[3].default_value = 1.0
+    map_range.inputs[4].default_value = 0
+
+    tolerance = nodes.new('ShaderNodeValue')
+    tolerance.location = (-150, -300)
+    tolerance.label = 'Tolerance'
+    tolerance.outputs[0].default_value = tol
+
+    links.new(group_input.outputs['Color'], distance.inputs[0])
+    links.new(group_input.outputs['Target'], distance.inputs[1])
+    links.new(distance.outputs['Value'], map_range.inputs[0])
+    links.new(tolerance.outputs[0], map_range.inputs[2])
+    links.new(map_range.outputs[0], group_output.inputs['ID Mask'])
+
+    return node_group
+
+
+create_id_mask_group(recreate=True)
+create_signed_normal_z_group(recreate=True)
+create_normal_map_signed_group(recreate=True)
+create_signed_normal_to_color_group(recreate=True)
+create_color_to_signed_normal_group(recreate=True)
+create_combine_normal_group(recreate=True)
+create_normal_z_group(recreate=True)
+create_uv_mapping_group(recreate=True)
