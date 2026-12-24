@@ -71,7 +71,7 @@ def create_signed_normal_z_group(recreate=False):
     subtract = nodes.new('ShaderNodeMath')
     subtract.operation = 'SUBTRACT'
     subtract.location = (-100, -150)
-    subtract.inputs[1].default_value = 1.0
+    subtract.inputs[0].default_value = 1.0
 
     sqrt_node = nodes.new('ShaderNodeMath')
     sqrt_node.operation = 'SQRT'
@@ -87,7 +87,7 @@ def create_signed_normal_z_group(recreate=False):
     links.new(multiply_add.outputs['Vector'], dot_product.inputs[0])
     links.new(multiply_add.outputs['Vector'], dot_product.inputs[1])
 
-    links.new(dot_product.outputs['Value'], subtract.inputs[0])
+    links.new(dot_product.outputs['Value'], subtract.inputs[1])
     links.new(subtract.outputs['Value'], sqrt_node.inputs['Value'])
 
     links.new(separate_xyz.outputs['X'], combine_xyz.inputs['X'])
@@ -112,8 +112,7 @@ def create_normal_map_signed_group(recreate=False):
 
     node_group.default_group_node_width = 160
     node_group.color_tag = "VECTOR"
-    node_group.description = """Similar in function to the built-in 'Normal Map' node allowing negative strength values.
-    Avoids converting from signed -> unsigned -> signed."""
+    node_group.description = "Generate a tangent-space normal map from a signed normal."
 
     interface = node_group.interface
 
@@ -574,7 +573,7 @@ def create_id_mask_group(recreate=False):
     node_group.default_group_node_width = 140
     node_group.color_tag = "CONVERTER"
     node_group.description = """Create an ID mask by comparing a color input to a target color.
-    Matched colors within a small tolerance create a white output which can be used as a mask"""
+    Matched colors within a small tolerance create a white output which can be used as a mask."""
 
     interface = node_group.interface
 
