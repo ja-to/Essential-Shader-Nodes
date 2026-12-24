@@ -493,7 +493,7 @@ def create_uv_mapping_group(recreate=False):
     nodes = node_group.nodes
     links = node_group.links
 
-    node_group.default_group_node_width = 160
+    node_group.default_group_node_width = 140
     node_group.color_tag = "VECTOR"
     node_group.description = "Compacts a UV texture-coordinate node setup allowing scale, translation, and rotation."
 
@@ -569,7 +569,7 @@ def create_id_mask_group(recreate=False):
     nodes = node_group.nodes
     links = node_group.links
 
-    tol = 0.03
+    tol = 0.05
 
     node_group.default_group_node_width = 140
     node_group.color_tag = "CONVERTER"
@@ -587,7 +587,15 @@ def create_id_mask_group(recreate=False):
     in_target = next((item for item in interface.items_tree if item.name == "Target" and item.in_out == 'INPUT'), None)
     if not in_target:
         in_target = node_group.interface.new_socket("Target", in_out='INPUT', socket_type='NodeSocketColor')
-    in_target.default_value = (1.0, 1.0, 1.0, 1.0)
+    in_target.default_value = (1.0, 0.0, 0.0, 1.0)
+
+    in_tolerance = next((item for item in interface.items_tree if item.name == "Tolerance" and item.in_out == 'INPUT'), None)
+    if not in_tolerance:
+        in_tolerance = node_group.interface.new_socket("Tolerance", in_out='INPUT', socket_type='NodeSocketFloat')
+    in_tolerance.default_value = 0.5
+    in_tolerance.subtype = 'FACTOR'
+    in_tolerance.min_value = 0
+    in_tolerance.max_value = 1
 
     out_color = next((item for item in interface.items_tree if item.name == "ID Mask" and item.in_out == 'OUTPUT'), None)
     if not out_color:
@@ -605,20 +613,27 @@ def create_id_mask_group(recreate=False):
     distance.operation = 'DISTANCE'
     distance.location = (-150, 0)
 
+    multiply = nodes.new('ShaderNodeMath')
+    multiply.operation = 'MULTIPLY'
+    multiply.location = (-150, -200)
+    multiply.inputs[1].default_value = tol
+
+    maximum = nodes.new('ShaderNodeMath')
+    maximum.operation = 'MAXIMUM'
+    maximum.inputs[1].default_value = 0.00001
+    maximum.location = (-150, -400)
+
     map_range = nodes.new('ShaderNodeMapRange')
     map_range.location = (150, 0)
     map_range.inputs[3].default_value = 1.0
     map_range.inputs[4].default_value = 0
 
-    tolerance = nodes.new('ShaderNodeValue')
-    tolerance.location = (-150, -300)
-    tolerance.label = 'Tolerance'
-    tolerance.outputs[0].default_value = tol
-
     links.new(group_input.outputs['Color'], distance.inputs[0])
     links.new(group_input.outputs['Target'], distance.inputs[1])
+    links.new(group_input.outputs['Tolerance'], multiply.inputs[0])
     links.new(distance.outputs['Value'], map_range.inputs[0])
-    links.new(tolerance.outputs[0], map_range.inputs[2])
+    links.new(multiply.outputs[0], maximum.inputs[0])
+    links.new(maximum.outputs[0], map_range.inputs[2])
     links.new(map_range.outputs[0], group_output.inputs['ID Mask'])
 
     return node_group
