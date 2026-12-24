@@ -2,7 +2,7 @@
 
 This repository contains a Python script using the Blender API to create node groups that are useful for working with game assets.
 
-<img width="692" height="467" alt="image" src="https://github.com/user-attachments/assets/a22dfe96-f77c-424d-9352-c9a77b50241e" />
+<img width="858" height="578" alt="image" src="https://github.com/user-attachments/assets/cc5d1038-4ea1-4545-a704-0052c01a497a" />
 
 - **Create Normal Z**  
   Creates the Z-component (blue-channel) of a normal map based on the X and Y components.
@@ -24,3 +24,6 @@ This repository contains a Python script using the Blender API to create node gr
 
 - **UV Mapping**  
   Compacts a UV texture-coordinate node setup allowing scale, translation, and rotation.
+  
+- **ID Mask**  
+  Create an ID mask by comparing a color input to a target color. Matched colors within a small tolerance create a white output which can be used as a mask.
