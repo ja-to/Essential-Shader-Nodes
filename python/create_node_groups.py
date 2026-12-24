@@ -380,6 +380,9 @@ def create_combine_normal_group(recreate=False):
     if not in_b_influence:
         in_b_influence = node_group.interface.new_socket("B Influence", in_out='INPUT', socket_type='NodeSocketFloat')
     in_b_influence.default_value = 1.0
+    in_b_influence.min_value = 0
+    in_b_influence.max_value = 1
+    in_b_influence.subtype = 'FACTOR'
 
     out_normal = next((item for item in interface.items_tree if item.name == "Signed Normal" and item.in_out == 'OUTPUT'), None)
     if not out_normal:
