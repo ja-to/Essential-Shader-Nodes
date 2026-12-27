@@ -112,7 +112,7 @@ def create_normal_map_signed_group(recreate=False):
 
     node_group.default_group_node_width = 160
     node_group.color_tag = "VECTOR"
-    node_group.description = "Generate a tangent-space normal map from a signed normal."
+    node_group.description = "Generates a tangent-space normal map from an unsigned normal."
 
     interface = node_group.interface
 
@@ -354,8 +354,8 @@ def create_combine_normal_group(recreate=False):
 
     node_group.default_group_node_width = 160
     node_group.color_tag = "CONVERTER"
-    node_group.description = """Combines a signed normal texture with an additional normal map.
-    Exposes positive or negative strength values and an influence value which accepts a texture mask input."""
+    node_group.description = """Combines a signed normal with an additional normal map.
+    Exposes positive or negative strength values and an influence value which accepts an image mask input."""
 
     interface = node_group.interface
 
