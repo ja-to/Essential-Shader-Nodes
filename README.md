@@ -11,19 +11,19 @@ This repository contains a Python script using the Blender API to create node gr
   Creates the Z-component (blue-channel) of a *signed* normal map based on the X and Y components.
 
 - **Normal Map Signed**  
-  Similar in function to the built-in 'Normal Map' node allowing negative strength values. Avoids converting from signed -> unsigned -> signed.
+  Generates a tangent-space normal map from an unsigned normal.
 
 - **Color to Signed Normal**  
-  Converts a normal map from color to a signed vector in the range of (-1 to +1).
+  Converts a normal map from color to a signed vector in the range of (-1 to +1)
 
 - **Signed Normal to Color**  
-  Converts a signed vector normal map to the color range of (0 to 1).
+  Converts a signed vector normal map to the color range of (0 to 1)
 
 - **Combine Normal**  
-  Combines a signed normal texture with an additional normal map. Exposes positive or negative strength values and an influence value which accepts a texture mask input.
+  Combines a signed normal with an additional normal map. Exposes positive or negative strength values and an influence value which accepts an image mask input.
 
 - **UV Mapping**  
   Compacts a UV texture-coordinate node setup allowing scale, translation, and rotation.
   
 - **ID Mask**  
-  Create an ID mask by comparing a color input to a target color. Matched colors within a small tolerance create a white output which can be used as a mask.
+  Create an ID mask by comparing a color input to a target color. Matched colors within a small tolerance create a white output which can be used as a mask
